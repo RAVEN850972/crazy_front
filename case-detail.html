@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Case Details - CrazyGift</title>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+    
+    <!-- Telegram WebApp Theme -->
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="color-scheme" content="dark">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--bg-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        transition: opacity 0.3s ease;
+    ">
+        <div style="text-align: center;">
+            <div class="loading-spinner" style="margin: 0 auto 20px;"></div>
+            <p style="color: var(--text-secondary); font-size: 14px;">Загрузка кейса...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <button class="back-btn telegram-back-button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="m15 18-6-6 6-6"/>
+                </svg>
+            </button>
+            <div class="balance-display" title="Нажмите для пополнения">
+                <img src="assets/icons/star.svg" alt="Stars" class="balance-icon">
+                <span class="balance-amount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Case Details Section -->
+        <section class="case-detail-section">
+            <div class="case-detail-card">
+                <!-- Case Image -->
+                <div class="case-detail-image">
+                    <img src="assets/images/placeholder-case.png" alt="Case" class="case-image">
+                    <div class="case-rarity-badge"></div>
+                </div>
+                
+                <!-- Case Info -->
+                <div class="case-detail-info">
+                    <h1 class="case-detail-name">Loading...</h1>
+                    <p class="case-detail-description">Загрузка описания кейса...</p>
+                    
+                    <div class="case-detail-price">
+                        <img src="assets/icons/star.svg" alt="Stars">
+                        <span>0</span>
+                    </div>
+                    
+                    <button class="open-case-btn btn-primary btn-full" disabled>
+                        Загрузка...
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Case Items Section -->
+        <section class="case-items-section">
+            <h2 class="section-title">Возможные призы</h2>
+            <div class="case-items-grid">
+                <!-- Items будут загружены JavaScript -->
+                <div class="case-items-loading">
+                    <div class="item-skeleton"></div>
+                    <div class="item-skeleton"></div>
+                    <div class="item-skeleton"></div>
+                    <div class="item-skeleton"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="case-stats-section">
+            <h2 class="section-title">Информация о кейсе</h2>
+            <div class="case-stats-grid">
+                <div class="case-stat-item">
+                    <div class="case-stat-icon">📊</div>
+                    <div class="case-stat-info">
+                        <div class="case-stat-label">Всего предметов</div>
+                        <div class="case-stat-value" id="totalItems">-</div>
+                    </div>
+                </div>
+                
+                <div class="case-stat-item">
+                    <div class="case-stat-icon">⭐</div>
+                    <div class="case-stat-info">
+                        <div class="case-stat-label">Мин. ценность</div>
+                        <div class="case-stat-value" id="minValue">-</div>
+                    </div>
+                </div>
+                
+                <div class="case-stat-item">
+                    <div class="case-stat-icon">💎</div>
+                    <div class="case-stat-info">
+                        <div class="case-stat-label">Макс. ценность</div>
+                        <div class="case-stat-value" id="maxValue">-</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-item" data-page="index">
+                <img src="assets/icons/home.svg" alt="Home" class="nav-icon">
+                <span class="nav-text">Главная</span>
+            </a>
+            
+            <a href="profile.html" class="nav-item" data-page="profile">
+                <img src="assets/icons/profile.svg" alt="Profile" class="nav-icon">
+                <span class="nav-text">Профиль</span>
+            </a>
+            
+            <a href="balance.html" class="nav-item" data-page="balance">
+                <img src="assets/icons/wallet.svg" alt="Balance" class="nav-icon">
+                <span class="nav-text">Баланс</span>
+            </a>
+            
+            <a href="settings.html" class="nav-item" data-page="settings">
+                <img src="assets/icons/settings.svg" alt="Settings" class="nav-icon">
+                <span class="nav-text">Настройки</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Модальные окна -->
+    
+    <!-- Модальное окно рулетки -->
+    <div id="rouletteModal" class="modal-overlay">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3 class="modal-title">Открытие кейса...</h3>
+            </div>
+            <div class="modal-body">
+                <div class="roulette-container-wrapper">
+                    <div class="roulette-viewport">
+                        <div class="roulette-container"></div>
+                        <div class="roulette-pointer">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="roulette-sound-indicator">
+                        🔊 Прослушивайте звук
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно результата -->
+    <div id="winModal" class="modal-overlay">
+        <div class="modal modal-md">
+            <div class="modal-header">
+                <h3 class="modal-title">🎉 Поздравляем!</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Будет заполнено JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно загрузки -->
+    <div id="loadingModal" class="modal-overlay">
+        <div class="modal modal-sm">
+            <div class="modal-body">
+                <div class="loading-content">
+                    <div class="loading-spinner"></div>
+                    <p>Обработка...</p>
+                    <p class="loading-subtitle">Пожалуйста, подождите</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно подтверждения -->
+    <div id="confirmModal" class="modal-overlay">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h3 class="modal-title">Подтверждение</h3>
+            </div>
+            <div class="modal-body">
+                <p class="confirm-message">Вы уверены?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" id="confirmCancel">Отмена</button>
+                <button class="modal-btn primary" id="confirmOk">Подтвердить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core JavaScript -->
+    
+    <!-- 1. Core Systems -->
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/game-state.js"></script>
+    <script src="js/core/api-client.js"></script>
+    <script src="js/core/telegram-app.js"></script>
+    <script src="js/core/notifications.js"></script>
+    <script src="js/core/haptic.js"></script>
+    
+    <!-- 2. Utilities -->
+    <script src="js/utils/helpers.js"></script>
+    
+    <!-- 3. Components -->
+    <script src="js/components/modal.js"></script>
+    
+    <!-- 4. Legacy Scripts -->
+    <script src="js/telegram-webapp-init.js"></script>
+    <script src="js/vibration-guard.js"></script>
+    <script src="js/telegram-version-manager.js"></script>
+    <script src="js/clean-console-init.js"></script>
+    
+    <!-- 5. Page Scripts -->
+    <script src="js/pages/cases.js"></script>
+    
+    <!-- 6. App Initialization -->
+    <script src="js/app-init.js"></script>
+    
+    <!-- 7. Page-specific Initialization -->
+    <script>
+        // Инициализация страницы деталей кейса
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('📦 Case detail page loaded');
+            
+            // Проверяем наличие ID кейса
+            const caseId = new URLSearchParams(window.location.search).get('id') || 
+                          sessionStorage.getItem('selectedCaseId');
+            
+            if (!caseId) {
+                console.warn('⚠️ No case ID found, redirecting to main page');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+            } else {
+                console.log(`📦 Loading case ID: ${caseId}`);
+                sessionStorage.setItem('selectedCaseId', caseId);
+            }
+        });
+
+        // Обработчик кнопки "Назад"
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.back-btn')) {
+                e.preventDefault();
+                window.Utils.Navigation.goBack();
+            }
+        });
+    </script>
+</body>
+</html>

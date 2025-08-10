@@ -1,0 +1,428 @@
+/*
+ * Main CSS File - Frontend2 with Week1 Design
+ * Главный файл стилей - Frontend2 с дизайном Week1
+ */
+
+/* === CORE STYLES === */
+@import url('./core/variables.css');
+@import url('./core/base.css');
+@import url('./core/layout.css');
+@import url('./core/animations.css');
+
+/* === COMPONENT STYLES === */
+@import url('./components/buttons.css');
+@import url('./components/cards.css');
+@import url('./components/modal.css');
+@import url('./components/notifications.css');
+
+/* === PAGE STYLES === */
+@import url('./pages/main.css');
+@import url('./pages/profile.css');
+@import url('./pages/balance.css');
+@import url('./pages/settings.css');
+
+/* === GLOBAL OVERRIDES === */
+
+/* Убеждаемся что Telegram WebApp стили не конфликтуют */
+.telegram-webapp {
+    --tg-theme-bg-color: var(--bg-primary);
+    --tg-theme-text-color: var(--text-primary);
+    --tg-theme-hint-color: var(--text-muted);
+    --tg-theme-link-color: var(--accent-yellow);
+    --tg-theme-button-color: var(--accent-yellow);
+    --tg-theme-button-text-color: var(--text-inverse);
+}
+
+/* Глобальные утилиты из Week1 */
+.hidden { display: none !important; }
+.show { display: block !important; }
+
+/* Анимации появления элементов (Week1) */
+.fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.slide-up {
+    animation: slideUp 0.4s ease-out;
+}
+
+/* Общие стили для всех страниц */
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    overflow-x: hidden;
+}
+
+/* Глобальные стили для изображений */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Стили для активных элементов навигации */
+.nav-item.active {
+    background: var(--gradient-nav-active);
+    color: var(--accent-yellow);
+    box-shadow: 
+        0 4px 20px rgba(255, 196, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: scale(1.02);
+}
+
+/* Fallback стили для отсутствующих изображений */
+.image-placeholder {
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: var(--font-size-lg);
+}
+
+/* Стили для кнопки "Назад" (fallback для старых версий Telegram) */
+.telegram-fallback-notice {
+    position: fixed;
+    top: var(--space-md);
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(245, 158, 11, 0.9);
+    color: var(--text-inverse);
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-sm);
+    z-index: var(--z-notification);
+    backdrop-filter: var(--backdrop-blur-light);
+    max-width: calc(100vw - var(--space-xl));
+    text-align: center;
+    animation: slideDown 0.3s ease-out;
+}
+
+.telegram-back-button {
+    position: fixed;
+    top: var(--space-lg);
+    left: var(--space-lg);
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border: var(--border-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    z-index: var(--z-header);
+    backdrop-filter: var(--backdrop-blur-light);
+}
+
+.telegram-back-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+.telegram-back-button svg,
+.telegram-back-button img {
+    width: 20px;
+    height: 20px;
+    color: var(--text-primary);
+}
+
+/* Стили для переключателей (toggle) */
+.toggle-switch {
+    width: var(--toggle-width);
+    height: var(--toggle-height);
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    position: relative;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    border: none;
+    outline: none;
+}
+
+.toggle-switch.active {
+    background: var(--gradient-primary);
+}
+
+.toggle-switch::before {
+    content: '';
+    position: absolute;
+    width: var(--toggle-thumb-size);
+    height: var(--toggle-thumb-size);
+    background: white;
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    transition: all var(--transition-normal);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-switch.active::before {
+    left: calc(var(--toggle-width) - var(--toggle-thumb-size) - 2px);
+}
+
+.toggle-switch:focus {
+    box-shadow: 0 0 0 2px rgba(255, 196, 0, 0.3);
+}
+
+/* Стили для рейтингов/редкостей предметов */
+.rarity-common { border-color: #888888; }
+.rarity-rare { border-color: #3b82f6; }
+.rarity-epic { border-color: #8b5cf6; }
+.rarity-legendary { border-color: var(--accent-orange); }
+.rarity-mythic { 
+    border-color: var(--accent-red);
+    box-shadow: 0 0 20px rgba(255, 59, 48, 0.3);
+}
+
+/* Стили для статистики */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: var(--space-lg);
+    margin: var(--space-xl) 0;
+}
+
+.stat-box {
+    text-align: center;
+    background: var(--bg-card);
+    padding: var(--space-lg);
+    border-radius: var(--border-radius);
+    border: var(--border-light);
+    transition: all var(--transition-normal);
+}
+
+.stat-box:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+}
+
+.stat-number {
+    font-size: var(--font-size-xxl);
+    font-weight: var(--font-weight-bold);
+    color: var(--accent-yellow);
+    margin-bottom: var(--space-xs);
+    font-feature-settings: 'tnum';
+}
+
+.stat-title {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Утилиты для отступов */
+.p-0 { padding: 0; }
+.p-sm { padding: var(--space-sm); }
+.p-md { padding: var(--space-md); }
+.p-lg { padding: var(--space-lg); }
+.p-xl { padding: var(--space-xl); }
+
+.m-0 { margin: 0; }
+.m-sm { margin: var(--space-sm); }
+.m-md { margin: var(--space-md); }
+.m-lg { margin: var(--space-lg); }
+.m-xl { margin: var(--space-xl); }
+
+.mx-auto { margin-left: auto; margin-right: auto; }
+.text-center { text-align: center; }
+
+/* Утилиты для flexbox */
+.d-flex { display: flex; }
+.flex-column { flex-direction: column; }
+.align-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+
+/* Стили для списков */
+.list-unstyled {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Стили для ссылок */
+.link-primary {
+    color: var(--accent-yellow);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.link-primary:hover {
+    color: var(--accent-orange);
+}
+
+/* Стили для бейджей */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    border-radius: var(--border-radius-small);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-primary {
+    background: var(--gradient-primary);
+    color: var(--text-inverse);
+}
+
+.badge-success {
+    background: var(--gradient-success);
+    color: white;
+}
+
+.badge-warning {
+    background: var(--gradient-warning);
+    color: var(--text-inverse);
+}
+
+.badge-error {
+    background: var(--gradient-error);
+    color: white;
+}
+
+.badge-secondary {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: var(--border-light);
+}
+
+/* Стили для разделителей */
+.divider {
+    height: 1px;
+    background: var(--border-light);
+    margin: var(--space-lg) 0;
+}
+
+.divider-thick {
+    height: 2px;
+    background: var(--gradient-primary);
+    margin: var(--space-xl) 0;
+    border-radius: 1px;
+}
+
+/* Стили для скроллбаров по умолчанию */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-yellow) var(--bg-secondary);
+}
+
+*::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: var(--accent-yellow);
+    border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-orange);
+}
+
+/* Дополнительные анимации для интерактивности */
+.interactive {
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.interactive:hover {
+    transform: translateY(-1px);
+}
+
+.interactive:active {
+    transform: translateY(0);
+}
+
+/* Стили для состояний загрузки */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+    position: relative;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid transparent;
+    border-top: 2px solid var(--accent-yellow);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Стили для ошибок валидации */
+.error {
+    border-color: var(--accent-red) !important;
+    box-shadow: 0 0 0 2px rgba(255, 59, 48, 0.2) !important;
+}
+
+.error-message {
+    color: var(--accent-red);
+    font-size: var(--font-size-sm);
+    margin-top: var(--space-xs);
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+/* Стили для успешных состояний */
+.success {
+    border-color: var(--accent-green) !important;
+    box-shadow: 0 0 0 2px rgba(0, 255, 135, 0.2) !important;
+}
+
+.success-message {
+    color: var(--accent-green);
+    font-size: var(--font-size-sm);
+    margin-top: var(--space-xs);
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+/* Медиа-запросы для мобильных устройств */
+@media (max-width: 375px) {
+    .telegram-back-button {
+        width: 36px;
+        height: 36px;
+        top: var(--space-md);
+        left: var(--space-md);
+    }
+    
+    .telegram-back-button svg,
+    .telegram-back-button img {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .stats-container {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+    }
+    
+    .stat-box {
+        padding: var(--space-md);
+    }
+    
+    .stat-number {
+        font-size: var(--font-size-xl);
+    }
+}

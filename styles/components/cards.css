@@ -1,0 +1,400 @@
+/*
+ * Cards Component - Migrated from Week1
+ * Компонент карточек с дизайном Week1
+ */
+
+/* === BASE CARD === */
+.card {
+    background: var(--gradient-card);
+    border-radius: var(--border-radius);
+    border: var(--border-light);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+}
+
+/* === CASE CARDS (Week1 exact style) === */
+.case-card {
+    background: var(--gradient-card);
+    border-radius: var(--border-radius);
+    padding: var(--case-card-padding);
+    border: var(--border-light);
+    transition: all var(--transition-normal);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.case-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-primary);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+    z-index: 1;
+}
+
+.case-card:hover::before {
+    opacity: 0.1;
+}
+
+.case-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+}
+
+.case-image {
+    width: 100%;
+    height: var(--case-image-height);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--border-radius-small);
+    margin-bottom: var(--space-md);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.case-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: var(--border-radius-small);
+    transition: transform var(--transition-normal);
+}
+
+.case-card:hover .case-image img {
+    transform: scale(1.05);
+}
+
+.case-title {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-md);
+    color: var(--text-primary);
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.case-price {
+    color: var(--text-primary);
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--border-radius-button);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    box-shadow: var(--shadow-button);
+    position: relative;
+    z-index: 2;
+    border: var(--border-accent);
+    background: rgba(255, 196, 0, 0.1);
+    width: 100%;
+    transition: all var(--transition-normal);
+}
+
+.case-price:hover {
+    background: rgba(255, 196, 0, 0.2);
+    transform: translateY(-1px);
+}
+
+.case-price img {
+    width: 14px;
+    height: 14px;
+}
+
+/* Case Card Rarities */
+.case-card.rarity-common {
+    border-color: #888888;
+}
+
+.case-card.rarity-rare {
+    border-color: #3b82f6;
+}
+
+.case-card.rarity-epic {
+    border-color: #8b5cf6;
+}
+
+.case-card.rarity-legendary {
+    border-color: var(--accent-orange);
+}
+
+.case-card.rarity-mythic {
+    border-color: var(--accent-red);
+    box-shadow: 0 0 20px rgba(255, 59, 48, 0.3);
+}
+
+/* === INVENTORY CARDS === */
+.inventory-item {
+    background: var(--gradient-card);
+    border-radius: var(--border-radius);
+    padding: var(--inventory-item-padding);
+    border: var(--border-light);
+    position: relative;
+    transition: all var(--transition-normal);
+    cursor: pointer;
+    animation: slideUp 0.4s ease-out;
+}
+
+.inventory-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+}
+
+.inventory-image {
+    width: 100%;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--border-radius-small);
+    margin-bottom: var(--space-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.inventory-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.inventory-title {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+    margin-bottom: var(--space-xs);
+    text-align: center;
+}
+
+.inventory-value {
+    font-size: var(--font-size-xs);
+    color: var(--accent-yellow);
+    text-align: center;
+    font-weight: var(--font-weight-semibold);
+}
+
+.inventory-actions {
+    position: absolute;
+    top: var(--space-xs);
+    right: var(--space-xs);
+    display: flex;
+    gap: var(--space-xs);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+.inventory-item:hover .inventory-actions {
+    opacity: 1;
+}
+
+.inventory-action {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.inventory-action:hover {
+    background: rgba(0, 0, 0, 0.9);
+    transform: scale(1.1);
+}
+
+.inventory-action.sell {
+    color: var(--accent-green);
+}
+
+.inventory-action.withdraw {
+    color: var(--accent-yellow);
+}
+
+/* === PROFILE CARDS === */
+.profile-card {
+    background: var(--gradient-card);
+    border-radius: var(--border-radius-large);
+    padding: var(--space-xxxl) var(--space-xl);
+    text-align: center;
+    border: var(--border-light);
+    margin-bottom: var(--space-xl);
+}
+
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    margin: 0 auto var(--space-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-xxxl);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-inverse);
+}
+
+.profile-name {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.profile-subtitle {
+    font-size: var(--font-size-md);
+    color: var(--text-muted);
+}
+
+/* === STATS CARDS === */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
+    margin: var(--space-xl) 0;
+}
+
+.stat-card {
+    text-align: center;
+    background: var(--bg-card);
+    padding: var(--space-xl);
+    border-radius: var(--border-radius);
+    border: var(--border-light);
+    transition: all var(--transition-normal);
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+}
+
+.stat-value {
+    font-size: var(--font-size-xxl);
+    font-weight: var(--font-weight-bold);
+    color: var(--accent-yellow);
+    margin-bottom: var(--space-xs);
+}
+
+.stat-label {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    font-weight: var(--font-weight-medium);
+}
+
+/* === INFO CARDS === */
+.info-card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: var(--space-lg);
+    border: var(--border-light);
+    margin-bottom: var(--space-lg);
+}
+
+.info-card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+}
+
+.info-card-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--accent-yellow);
+}
+
+.info-card-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+}
+
+.info-card-content {
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* === RESPONSIVE CARDS === */
+@media (max-width: 375px) {
+    .case-card {
+        padding: var(--case-card-padding-mobile);
+    }
+    
+    .case-image {
+        height: 100px;
+    }
+
+    .case-title {
+        font-size: 13px;
+    }
+
+    .case-price {
+        font-size: 13px;
+        padding: 6px var(--space-md);
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+    }
+    
+    .stat-card {
+        padding: var(--space-lg);
+    }
+    
+    .profile-card {
+        padding: var(--space-xl) var(--space-lg);
+    }
+    
+    .profile-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: var(--font-size-xl);
+    }
+}
+
+/* === CARD LOADING STATES === */
+.card-loading {
+    animation: loadingSkeleton 1.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.card-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    filter: grayscale(1);
+}
+
+/* === CARD SELECTION STATES === */
+.card-selected {
+    border-color: var(--accent-yellow);
+    box-shadow: 0 0 0 2px rgba(255, 196, 0, 0.3);
+}
+
+.card-error {
+    border-color: var(--accent-red);
+    background: rgba(255, 59, 48, 0.1);
+}
+
+.card-success {
+    border-color: var(--accent-green);
+    background: rgba(0, 255, 135, 0.1);
+}

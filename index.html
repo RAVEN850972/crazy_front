@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>CrazyGift - Win Amazing Prizes</title>
+    
+    <!-- Styles - Updated with Week1 Design -->
+    <link rel="stylesheet" href="styles/main.css">
+    
+    <!-- Telegram WebApp Theme -->
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="color-scheme" content="dark">
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="assets/icons/star.svg" as="image">
+    <link rel="preload" href="assets/icons/home.svg" as="image">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--bg-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        transition: opacity 0.3s ease;
+    ">
+        <div style="text-align: center;">
+            <div class="loading-spinner" style="margin: 0 auto 20px;"></div>
+            <p style="color: var(--text-secondary); font-size: 14px;">Загрузка CrazyGift...</p>
+        </div>
+    </div>
+
+    <!-- Header (Week1 Style) -->
+    <header class="header">
+        <div class="header-content">
+            <div class="app-logo">
+                <h1 class="main-title">CrazyGift</h1>
+            </div>
+            <div class="balance-display" title="Нажмите для пополнения">
+                <img src="assets/icons/star.svg" alt="Stars" class="balance-icon">
+                <span class="balance-amount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Featured Case Section -->
+        <section class="featured-section">
+            <h2 class="featured-title">Рекомендуемый кейс</h2>
+            <div class="featured-case" data-loading="true">
+                <!-- Loading placeholder -->
+                <div class="featured-skeleton"></div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories-section">
+            <h2 class="section-title">Категории</h2>
+            <div class="categories-grid">
+                <div class="category-item active" data-category="all">
+                    <div class="category-icon">🎁</div>
+                    <div class="category-name">Все</div>
+                </div>
+                <div class="category-item" data-category="common">
+                    <div class="category-icon">📦</div>
+                    <div class="category-name">Обычные</div>
+                </div>
+                <div class="category-item" data-category="rare">
+                    <div class="category-icon">💎</div>
+                    <div class="category-name">Редкие</div>
+                </div>
+                <div class="category-item" data-category="epic">
+                    <div class="category-icon">⭐</div>
+                    <div class="category-name">Эпические</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cases Section -->
+        <section class="cases-section">
+            <h2 class="cases-title">Все кейсы</h2>
+            <div class="cases-grid" data-loading="true">
+                <!-- Loading placeholders -->
+                <div class="case-skeleton"></div>
+                <div class="case-skeleton"></div>
+                <div class="case-skeleton"></div>
+                <div class="case-skeleton"></div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="stats-section">
+            <h2 class="section-title">Ваша статистика</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value stat-cases-opened">0</div>
+                    <div class="stat-label">Кейсов открыто</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value stat-total-spent">0</div>
+                    <div class="stat-label">Потрачено звезд</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value stat-rare-items">0</div>
+                    <div class="stat-label">Редких предметов</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Empty State (показывается когда нет кейсов) -->
+        <div class="empty-state" style="display: none;">
+            <div class="empty-state-icon">📦</div>
+            <div class="empty-state-title">Кейсы не найдены</div>
+            <div class="empty-state-description">
+                Попробуйте обновить страницу или выберите другую категорию
+            </div>
+            <button class="empty-state-action btn-primary">
+                <span>Обновить</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation (Week1 Style) -->
+    <nav class="bottom-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-item active" data-page="index">
+                <img src="assets/icons/home.svg" alt="Home" class="nav-icon">
+                <span class="nav-text">Главная</span>
+            </a>
+            
+            <a href="profile.html" class="nav-item" data-page="profile">
+                <img src="assets/icons/profile.svg" alt="Profile" class="nav-icon">
+                <span class="nav-text">Профиль</span>
+            </a>
+            
+            <a href="balance.html" class="nav-item" data-page="balance">
+                <img src="assets/icons/wallet.svg" alt="Balance" class="nav-icon">
+                <span class="nav-text">Баланс</span>
+            </a>
+            
+            <a href="settings.html" class="nav-item" data-page="settings">
+                <img src="assets/icons/settings.svg" alt="Settings" class="nav-icon">
+                <span class="nav-text">Настройки</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Модальные окна -->
+    
+    <!-- Модальное окно результата кейса -->
+    <div id="winModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">🎉 Поздравляем!</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Содержимое будет заполнено JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно рулетки -->
+    <div id="rouletteModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Открытие кейса...</h3>
+            </div>
+            <div class="modal-body">
+                <div class="roulette-viewport">
+                    <div class="roulette-container"></div>
+                    <div class="roulette-pointer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно загрузки -->
+    <div id="loadingModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-body">
+                <div class="loading-content">
+                    <div class="loading-spinner"></div>
+                    <p>Загрузка...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core JavaScript - Updated Load Order -->
+    
+    <!-- 1. Core Systems -->
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/game-state.js"></script>
+    <script src="js/core/api-client.js"></script>
+    <script src="js/core/telegram-app.js"></script>
+    <script src="js/core/notifications.js"></script>
+    <script src="js/core/haptic.js"></script>
+    
+    <!-- 2. Utilities -->
+    <script src="js/utils/helpers.js"></script>
+    
+    <!-- 3. Components -->
+    <script src="js/components/modal.js"></script>
+    
+    <!-- 4. Legacy Scripts (Week1 Compatibility) -->
+    <script src="js/telegram-webapp-init.js"></script>
+    <script src="js/vibration-guard.js"></script>
+    <script src="js/telegram-version-manager.js"></script>
+    <script src="js/clean-console-init.js"></script>
+    
+    <!-- 5. Page Scripts -->
+    <script src="js/pages/main.js"></script>
+    
+    <!-- 6. App Initialization -->
+    <script src="js/app-init.js"></script>
+    
+    <!-- 7. Global State Initialization -->
+    <script>
+        // Создаем глобальное состояние для совместимости с Week1
+        window.GameState = window.GameState || {
+            balance: 0,
+            demoMode: true,
+            currentUserId: null,
+            user: null,
+            settings: {
+                sound: true,
+                vibration: false,
+                language: 'en',
+                notifications: true
+            }
+        };
+        
+        // Логирование для отладки
+        console.log('🎮 Global GameState initialized:', window.GameState);
+        console.log('🌟 CrazyGift App Starting...');
+        
+        // Обработчик ошибок для отладки
+        window.addEventListener('error', (e) => {
+            console.error('🚨 Global Error:', e.error);
+        });
+        
+        // Показываем версию в консоли
+        console.log(`%c
+  ╔═══════════════════════════════╗
+  ║         CrazyGift v1.0        ║
+  ║    Frontend2 + Week1 Design   ║
+  ╚═══════════════════════════════╝
+        `, 'color: #ffc400; font-family: monospace;');
+    </script>
+</body>
+</html>

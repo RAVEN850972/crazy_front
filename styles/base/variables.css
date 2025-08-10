@@ -1,0 +1,43 @@
+/* CSS Variables */
+:root {
+    /* Colors */
+    --primary-bg: #0f0f0f;
+    --secondary-bg: #1a1a1a;
+    --accent-yellow: #FFD700;
+    --accent-orange: #FF8C00;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --text-muted: #888888;
+    
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-xxl: 48px;
+    
+    /* Border radius */
+    --border-radius: 12px;
+    --border-radius-large: 20px;
+    
+    /* Transitions */
+    --transition-normal: 0.3s ease;
+    --transition-fast: 0.15s ease;
+    --transition-slow: 0.5s ease;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    
+    /* Z-index */
+    --z-header: 100;
+    --z-modal: 1000;
+    --z-notification: 9999;
+    
+    /* Layout */
+    --header-height: 60px;
+    --bottom-nav-height: 70px;
+    --container-max-width: 480px;
+}
